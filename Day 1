@@ -1,0 +1,57 @@
+import os
+import platform
+import shutil
+
+while True:
+    print('\n=========================================')
+    print('   Tool Diagnostik Sederhana IT Support   ')
+    print('==========================================')
+    print('1. Cek Koneksi Internet (ping)')
+    print('2. Cek Sisa Penyimpanan (Storage)')
+    print('3. Cek Info Sistem Operasi & Perangkat')
+    print('4. Keluar')
+
+    pilihan = input('\nPilih Menu (1/2/3/4): ')
+
+    if pilihan == '1':
+        print('\n--- Mengecek Koneksi Internet ---')
+        parameter = '-n' if platform.system().lower() == 'windows' else '-c'
+        hasil_ping = os.system(f"ping {parameter} 2 8.8.8.8")
+
+        print('\nKode status sistem  :', hasil_ping)
+        if hasil_ping == 0:
+            print('[HASIL]: Anda Terhubung Ke Koneksi Internet.')
+        else:
+            print('[HASIL]: Anda Tidak terhubung ke Koneksi Internet/Jaringan Anda Bermasalah.')
+
+    elif pilihan == '2':
+        print('\n--- Mengecek Kapasitas Penyimpanan ---')
+        lokasi = ('C:\\' if platform.system().lower() == 'windows' else '/')
+
+        total, terpakai, kosong = shutil.disk_usage(lokasi)
+        total_gb = total // (2**30)
+        terpakai_gb = terpakai // (2**30)
+        kosong_gb = kosong // (2**30)
+
+        print(f'Lokasi Drive     : {lokasi}')
+        print(f'Total Kapasitas  : {total_gb} GB')
+        print(f'Sudah Terpakai   : {terpakai_gb} GB')
+        print(f'Sisa Kosong      : {kosong_gb} GB')
+
+        if kosong_gb < 10:
+            print('[Peringatan]: Ruang Penyimpanan anda Hampir habis')
+        else:
+            print('[Aman] : Ruang Penyimpanan anda Masih Mencukupi')
+
+    elif pilihan == '3':
+        print('\n---- Info Perangkat ----')
+        print(f'Sistem Operasi : {platform.system()} {platform.release()}')
+        print(f'Nama Komputer  : {platform.node()}')
+        print(f'Prosesor       : {platform.processor()}')
+
+    elif pilihan == '4':
+        print('\nTerima Kasih telah menggunakan Tool Diagnostik. Sampai jumpa!')
+        break
+
+    else:
+        print('[ERROR] : Tidak Valid, Silakan ketik 1/2/3 Atau 4.')
